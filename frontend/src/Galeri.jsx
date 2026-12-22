@@ -1,8 +1,6 @@
 import { useMemo, useState } from 'react'
-import { NAMA_KELAS, WARNA_KELAS, SINGKAT_SISTEM, SISTEM_LENCANA, BELUM_ADA } from './labels.js'
+import { NAMA_KELAS, WARNA_KELAS } from './labels.js'
 import { urlMedia } from './api.js'
-
-const statusBenar = (b) => (b === null ? BELUM_ADA : b ? 'benar' : 'salah')
 
 export default function Galeri({ daftar, terpilihId, onPilih }) {
   const [dataset, setDataset] = useState('semua')
@@ -42,7 +40,7 @@ export default function Galeri({ daftar, terpilihId, onPilih }) {
               draggable
               tabIndex={0}
               role="button"
-              aria-label={`Klip ${k.id}, ${k.dataset}, emosi sebenarnya ${NAMA_KELAS[k.label_asli]}, ${SISTEM_LENCANA.map((s) => `${SINGKAT_SISTEM[s]} ${statusBenar(k.benar[s])}`).join(', ')}`}
+              aria-label={`Klip ${k.id}, ${k.dataset}, emosi sebenarnya ${NAMA_KELAS[k.label_asli]}`}
               onDragStart={(e) => {
                 e.dataTransfer.setData('text/plain', k.id)
                 e.dataTransfer.effectAllowed = 'copy'
@@ -57,13 +55,6 @@ export default function Galeri({ daftar, terpilihId, onPilih }) {
                 <span className="lencana">{k.dataset}</span>
                 <span className="kartu-id">{k.id}</span>
                 <span className="kartu-durasi">{k.durasi ? `${k.durasi.toFixed(1).replace('.', ',')} dtk` : ''}</span>
-              </div>
-              <div className="kartu-hasil">
-                {SISTEM_LENCANA.map((s) => (
-                  <span key={s} className={`lencana-hasil${k.benar[s] === null ? '' : k.benar[s] ? ' ok' : ' salah'}`}>
-                    {SINGKAT_SISTEM[s]}: {statusBenar(k.benar[s])}
-                  </span>
-                ))}
               </div>
             </div>
           </li>

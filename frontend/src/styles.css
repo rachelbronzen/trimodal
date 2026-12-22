@@ -55,10 +55,6 @@ h2 { font-size: 1.05rem; margin-bottom: 8px; }
 .lencana { background: var(--aksen-muda); color: var(--aksen); border-radius: 4px; padding: 0 6px; font-weight: 600; }
 .kartu-id { color: var(--ink-2); }
 .kartu-durasi { color: var(--ink-3); margin-left: auto; }
-.kartu-hasil { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 8px 8px; font-size: 0.74rem; }
-.lencana-hasil { border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; color: var(--ink-3); }
-.lencana-hasil.ok { color: var(--ok); }
-.lencana-hasil.salah { color: var(--salah); }
 
 /* Kotak input */
 .kotak-input { border-style: dashed; border-width: 2px; border-color: var(--pink) !important; min-height: 160px; transition: background 0.15s, border-color 0.15s; }
